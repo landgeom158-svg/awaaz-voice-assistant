@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>आवाज़ — बोलिए, पढ़ना नहीं है | Awaaz Voice Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="orb" aria-hidden="true"><div class="orb-ring"></div><div class="orb-core"></div></div>
+    <h1>आवाज़</h1>
+    <p class="tagline">बोलिए — पढ़ना नहीं है।<br><span>Speak. No reading needed.</span></p>
+  </header>
+
+  <section class="answer-card" aria-live="polite">
+    <p id="answer">नमस्ते! नीचे वाले बड़े बटन को दबाकर बोलिए।</p>
+    <p id="heard" class="heard"></p>
+  </section>
+
+  <button id="mic" class="mic" aria-label="बोलने के लिए दबाएँ">
+    <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+      <path d="M5 10a7 7 0 0 0 14 0"></path>
+      <line x1="12" y1="19" x2="12" y2="22"></line>
+    </svg>
+    <span id="mic-label">दबाकर बोलिए</span>
+  </button>
+
+  <nav class="tiles" aria-label="बड़े बटन">
+    <button class="tile" data-say="समय क्या है"><span class="tile-icon">🕐</span>समय</button>
+    <button class="tile danger" data-say="मदद"><span class="tile-icon">🆘</span>मदद</button>
+    <button class="tile" data-say="एम्बुलेंस का नंबर"><span class="tile-icon">🚑</span>एम्बुलेंस</button>
+    <button class="tile" data-say="कहानी सुनाओ"><span class="tile-icon">📖</span>कहानी</button>
+    <button class="tile" data-say="तुम कौन हो"><span class="tile-icon">💬</span>तुम कौन हो?</button>
+    <button class="tile" data-say="क्या कर सकते हो"><span class="tile-icon">✨</span>क्या कर सकती हो?</button>
+  </nav>
+
+  <section class="reminders">
+    <h2>दवा की याद</h2>
+    <p class="hint">बोलिए: “याद दिलाओ सुबह आठ बजे बीपी की गोली” — या नीचे लिखिए।</p>
+    <div class="reminder-form">
+      <input id="reminder-text" type="text" placeholder="जैसे: सुबह 8 बजे बीपी की गोली" aria-label="दवा की याद">
+      <button id="reminder-add">जोड़ें</button>
+    </div>
+    <ul id="reminder-list"></ul>
+  </section>
+
+  <footer>
+    <p>75 करोड़ लोग पढ़ नहीं सकते, इसलिए internet से बाहर हैं।<br>
+    आवाज़ उनके लिए है — मुफ़्त, बिना account, बिना पढ़े।</p>
+  </footer>
+</main>
+<script src="intents.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
